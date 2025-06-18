@@ -1,42 +1,26 @@
-# LGKA+ – Digitaler Vertretungsplan
+# 💙 Willkommen zur LGKA+ App!
 
-Die **LGKA+** App ist ein digitaler Vertretungsplan für das Lessing-Gymnasium Karlsruhe. Mit der App kannst du schnell und einfach die aktuellen Vertretungspläne für heute und morgen einsehen – auch ohne Internetverbindung.
+Hallo und herzlich willkommen! Diese Anleitung ist deine persönliche Tour durch die LGKA+ App. Wir haben alles so einfach und verständlich wie möglich gestaltet, damit du dich sofort zurechtfindest – ganz ohne Fachchinesisch.
 
-## 🚀 Schnellstart
+Wir führen dich Schritt für Schritt durch alles, was du wissen musst: von der Installation bis zur Nutzung aller Funktionen.
 
-1. **App herunterladen** – Lade die neueste Version von den [GitHub Releases](https://github.com/luka-loehr/LGKA/releases) herunter
-2. **Anmelden** – Verwende die Zugangsdaten, die du vom Vertretungsplan kennst
-3. **Pläne ansehen** – Tippe auf "Heute" oder "Morgen" um die Vertretungspläne zu öffnen
+### Deine Tour-Übersicht:
 
-## 📋 Hauptfunktionen
+Hier ist ein Überblick über die Kapitel, die dich erwarten. Du kannst sie der Reihe nach durchgehen oder direkt zu dem Thema springen, das dich interessiert.
 
-- **Automatischer Download** der Pläne für heute und morgen
-- **Offline-Verfügbarkeit** durch intelligente Zwischenspeicherung
-- **Integrierter PDF-Viewer** oder Öffnen mit externer App
-- **Dunkles Design** für angenehme Nutzung
-- **Intelligente Netzwerkerkennung** mit automatischen Wiederholungsversuchen
+1.  ➡️ **[Installation & Einrichtung](./1_Installation.md)**
+    *   Hier zeigen wir dir, wie du die App einfach und sicher auf deinem Smartphone installierst und für den ersten Start vorbereitest.
 
-## 📱 Bedienung
+2.  🚀 **[Deine ersten Schritte](./2_Erste-Schritte.md)**
+    *   Wir begleiten dich beim ersten Öffnen der App und erklären dir den Anmeldebildschirm, damit der Start reibungslos verläuft.
 
-Die App startet mit einem **Willkommensbildschirm** beim ersten Öffnen. Nach der **Anmeldung** gelangst du zum **Startbildschirm** mit zwei großen Buttons:
+3.  📱 **[Die App im Detail](./3_Die-App-im-Detail.md)**
+    *   Entdecke alle Funktionen! Wir stellen dir den Startbildschirm, den PDF-Viewer und die Einstellungen vor und zeigen dir, was du alles machen kannst.
 
-- **Heute** – Öffnet den heutigen Vertretungsplan
-- **Morgen** – Öffnet den morgigen Vertretungsplan
+4.  ❓ **[Häufig gestellte Fragen (FAQ)](./4_FAQ.md)**
+    *   Antworten auf die häufigsten Fragen. Wenn etwas unklar ist, findest du hier vielleicht schon die Lösung.
 
-Über die **Einstellungen** (⚙️ Symbol) kannst du die App nach deinen Wünschen anpassen.
+5.  ⚖️ **[Rechtliche Hinweise](./5_Rechtliches.md)**
+    *   Alles Wichtige zu Datenschutz und Impressum.
 
-## 🔧 Weitere Informationen
-
-- [📖 Benutzerhandbuch](Benutzerhandbuch.md) – Detaillierte Anleitung zur Nutzung
-- [⚙️ Installation](Installation.md) – Schritt-für-Schritt Installationsanleitung
-- [🛠️ Entwicklungsumgebung](Entwicklungsumgebung.md) – Für Entwickler
-- [❓ FAQ](FAQ.md) – Häufig gestellte Fragen
-- [🔒 Datenschutz](Datenschutz.md) – Informationen zum Datenschutz
-
-## 📞 Kontakt
-
-Bei Fragen oder Problemen wende dich an: **lgka.vertretungsplan@gmail.com**
-
----
-
-*Entwickelt von Luka Löhr • Privates Schülerprojekt für das Lessing-Gymnasium Karlsruhe*
+Wir wünschen dir viel Spaß mit der LGKA+ App!
