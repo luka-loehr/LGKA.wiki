@@ -1,441 +1,161 @@
-# 🏗️ Architektur
+# 🏛️ App-Architektur
 
-Technische Architektur und Design-Patterns der LGKA+ Flutter App.
+## Überblick
 
----
+Die LGKA+ App verwendet eine moderne, saubere Architektur basierend auf **Flutter** und bewährten Design-Patterns.
 
-## 🎯 Architektur-Überblick
+## Technologie-Stack
 
-### Design-Prinzipien
-- **🧩 Modulare Architektur**: Klare Trennung von Verantwortlichkeiten
-- **📱 Platform-Agnostic**: Geteilter Code zwischen Android und iOS
-- **🔄 Reactive Programming**: Zustandsbasierte UI mit Riverpod
-- **💾 Offline-First**: Funktionalität auch ohne Internetverbindung
-- **⚡ Performance-First**: Optimiert für schnelle Ladezeiten
+### Framework & Sprachen
+- **Flutter 3.8.0+** – Cross-Platform UI Framework
+- **Dart 3.8.1+** – Programmiersprache
+- **Material Design 3** – Design-System mit Dark Theme
 
-### Technology Stack
-```
-┌─────────────────┐
-│   UI Layer      │ ← Material Design 3, Custom Themes
-├─────────────────┤
-│ Presentation    │ ← Riverpod, go_router, Screens
-├─────────────────┤
-│ Business Logic  │ ← Services, Providers, Use Cases
-├─────────────────┤
-│ Data Layer      │ ← Repository Pattern, Local Storage
-├─────────────────┤
-│ Platform        │ ← Android (Kotlin), iOS (Swift)
-└─────────────────┘
-```
+### Kern-Dependencies
+- **Riverpod 2.6.1** – State Management
+- **go_router 15.1.2** – Navigation & Routing
+- **http 1.2.2** – Netzwerkkommunikation
+- **syncfusion_flutter_pdf** – PDF-Metadaten-Extraktion
+- **pdfx** – PDF-Anzeige
 
----
+## App-Struktur
 
-## 📁 Projektstruktur
+### Hauptkomponenten
 
-### lib/ Directory
 ```
 lib/
-├── 🖥️  screens/              # UI Screens (6 Hauptscreens)
-│   ├── welcome_screen.dart    # Willkommen für neue Nutzer
-│   ├── auth_screen.dart       # Sichere Authentifizierung
-│   ├── home_screen.dart       # Hauptbereich mit PDF-Liste
-│   ├── pdf_viewer_screen.dart # Integrierte PDF-Anzeige
-│   ├── settings_screen.dart   # App-Konfiguration
-│   └── legal_screen.dart      # Datenschutz & Impressum
-│
-├── 🔧  services/              # Geschäftslogik Services
-│   ├── file_opener_service.dart  # PDF externe Apps
-│   └── review_service.dart       # In-App-Review Management
-│
-├── 📊  providers/             # Riverpod State Management
-│   ├── app_providers.dart     # Zentrale Provider-Konfiguration
-│   └── haptic_service.dart    # Haptisches Feedback
-│
-├── 🧭  navigation/            # Routing & Navigation
-│   └── app_router.dart        # go_router Konfiguration
-│
-├── 💾  data/                  # Daten & Repository
-│   ├── pdf_repository.dart    # PDF-Download & Cache-Management
-│   └── preferences_manager.dart # SharedPreferences Wrapper
-│
-├── 🎨  theme/                 # UI Design System
-│   └── app_theme.dart         # Material Design 3 Theme
-│
-└── main.dart                  # App Entry Point
+├── main.dart                   # App-Einstiegspunkt
+├── data/                       # Datenmanagement
+├── providers/                  # State Management (Riverpod)
+├── screens/                    # UI-Bildschirme
+├── navigation/                 # Routing-Logik
+├── services/                   # Externe Services
+└── theme/                      # Design-System
 ```
 
-### Platform-spezifische Struktur
-```
-android/                      # Android-spezifische Konfiguration
-├── app/
-│   ├── build.gradle.kts      # Build-Konfiguration
-│   └── src/main/
-│       ├── kotlin/           # Kotlin Platform Code
-│       ├── res/              # Android Ressourcen
-│       └── AndroidManifest.xml
-└── gradle.properties         # Optimierungen (R8, ProGuard)
+### Data Layer
 
-ios/                          # iOS-spezifische Konfiguration  
-├── Runner/
-│   ├── app_config.xcconfig   # Zentralisierte iOS-Konfiguration
-│   ├── Info.plist           # iOS App-Metadata
-│   └── Assets.xcassets/     # iOS Icons & Launch Images
-└── README_APP_CONFIG.md      # iOS-Konfigurationsdokumentation
-```
+**PDF Repository** (`pdf_repository.dart`):
+- PDF-Download mit HTTP Basic Auth
+- Intelligentes Caching mit Wochentag-Namen
+- Metadaten-Extraktion in Background-Isolates
+- Automatische Retry-Mechanismen
 
----
+**Preferences Manager** (`preferences_manager.dart`):
+- App-Einstellungen über SharedPreferences
+- Anmeldestatus-Verwaltung
+- Erste-Nutzung-Erkennung
 
-## 🎨 UI Architecture
+### Presentation Layer
 
-### Material Design 3 Implementation
-```dart
-// theme/app_theme.dart
-class AppTheme {
-  static ThemeData get darkTheme => ThemeData(
-    useMaterial3: true,
-    brightness: Brightness.dark,
-    colorScheme: _darkColorScheme,
-    // Konsistentes Dark Theme für alle Komponenten
-  );
-}
-```
+**Screens** (6 Hauptbildschirme):
+- `welcome_screen.dart` – Onboarding
+- `auth_screen.dart` – Anmeldung mit adaptiver Keyboard-Animation
+- `home_screen.dart` – Hauptbildschirm mit PDF-Buttons
+- `pdf_viewer_screen.dart` – Integrierter PDF-Viewer
+- `settings_screen.dart` – App-Konfiguration
+- `legal_screen.dart` – Rechtliche Hinweise
 
-### Screen-basierte Architektur
-```dart
-// Jeder Screen ist ein StatelessWidget mit Riverpod Consumer
-class HomeScreen extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final pdfState = ref.watch(pdfRepositoryProvider);
-    // Reactive UI basierend auf Provider State
-  }
-}
-```
+### State Management
 
-### Adaptive UI Components
-- **📱 Responsive Design**: Automatische Anpassung an verschiedene Bildschirmgrößen
-- **🎭 Adaptive Icons**: Runde/quadratische Icons je nach Android-Version
-- **⌨️ Keyboard-aware**: Intelligente Layout-Anpassung bei Keyboard-Anzeige
-- **🌙 Dark Theme**: Konsistente dunkle Oberfläche für alle Komponenten
+**Riverpod Provider** (`app_providers.dart`):
+- `pdfRepositoryProvider` – PDF-Daten und Downloads
+- `preferencesManagerProvider` – App-Einstellungen
+- `isAuthenticatedProvider` – Anmeldestatus
 
----
-
-## 🔄 State Management
-
-### Riverpod Architecture
-```dart
-// providers/app_providers.dart
-@riverpod
-class PdfRepository extends _$PdfRepository {
-  @override
-  Future<PdfState> build() async {
-    // Async State Management für PDF-Downloads
-  }
-  
-  Future<void> downloadPdf(DateTime date) async {
-    // Business Logic für PDF-Downloads
-  }
-}
-```
-
-### Provider Hierarchie
-```
-AppProviders (Root)
-├── PdfRepositoryProvider        # PDF-Download & Cache
-├── PreferencesManagerProvider   # App-Einstellungen
-├── HapticServiceProvider       # Vibration & Feedback
-├── FileOpenerServiceProvider   # Externe App-Integration
-└── ReviewServiceProvider       # In-App-Review System
-```
-
-### State Flow
-```
-UI Event → Provider Method → Business Logic → API/Storage → State Update → UI Rebuild
-```
-
----
-
-## 💾 Data Architecture
+## Design Patterns
 
 ### Repository Pattern
-```dart
-// data/pdf_repository.dart
-class PdfRepository {
-  // Zentrale Datenquelle für alle PDF-Operationen
-  Future<File?> downloadPdf(DateTime date) async {
-    // 1. Check Local Cache
-    // 2. Download from Server
-    // 3. Store in Cache
-    // 4. Return File
-  }
-  
-  Map<String, String> extractMetadata(Uint8List pdfBytes) {
-    // PDF-Metadaten-Extraktion (Datum, Uhrzeit)
-  }
-}
+- Trennung von Datenlogik und UI
+- Zentrale PDF-Verwaltung
+- Testbare Abstraktion
+
+### Provider Pattern
+- Reaktive State-Updates
+- Dependency Injection
+- Immutable State
+
+### Service Locator
+- `HapticService` – Haptisches Feedback
+- `ReviewService` – In-App-Review nach 20 Öffnungen
+- `FileOpenerService` – Externe App-Integration
+
+## Datenfluss
+
+```
+UI Screens ↔ Riverpod Providers ↔ Repositories ↔ Local Storage/Network
 ```
 
-### Caching-Strategie
-```
-Local Cache Structure:
-/app_documents/
-├── montag.pdf      # Wochentagsbasierte Speicherung
-├── dienstag.pdf    # Vermeidet Duplikate
-├── mittwoch.pdf    # Intelligentes Cache-Management
-├── ...
-└── metadata.json   # Cache-Metadaten für Updates
-```
+**Beispiel PDF-Download:**
+1. UI ruft `pdfRepository.preloadPdfs()` auf
+2. Repository prüft Netzwerkstatus
+3. HTTP-Request an Schulserver
+4. PDF-Metadaten in Background-Isolate extrahieren
+5. Lokale Speicherung mit Wochentag-Namen
+6. UI-Update über Riverpod
 
-### Data Flow
-```
-Server API ← HTTP Client ← Repository ← Provider ← UI
-     ↓              ↓           ↓         ↓       ↓
-Local Cache → File System → SharedPrefs → State → Screen
-```
+## Networking
 
----
+### PDF-Download-System
+- **Basic Auth** mit fest kodierten Credentials
+- **HTTPS-Verschlüsselung** für alle Verbindungen
+- **Exponentielles Backoff** bei Verbindungsproblemen
+- **Slow-Connection-Detection** nach 3 Sekunden
 
-## 🧭 Navigation Architecture
+### Intelligentes Caching
+- **Wochentag-basierte Dateinamen** (`montag.pdf`, `dienstag.pdf`)
+- **Automatische Überschreibung** bei neuen Versionen
+- **Offline-First Architektur**
 
-### go_router Implementation
-```dart
-// navigation/app_router.dart
-final appRouter = GoRouter(
-  initialLocation: '/welcome',
-  routes: [
-    GoRoute(path: '/welcome', builder: (_, __) => WelcomeScreen()),
-    GoRoute(path: '/auth', builder: (_, __) => AuthScreen()),
-    GoRoute(path: '/home', builder: (_, __) => HomeScreen()),
-    // Deklarative Route-Definitionen
-  ],
-);
-```
+## Performance-Optimierungen
 
-### Navigation Flow
+### Background Processing
+- **PDF-Verarbeitung in Isolates** verhindert UI-Blocking
+- **Lazy Loading** der UI-Komponenten
+- **Connection Pooling** für HTTP-Requests
+
+### Build-Optimierungen
+- **R8 Code Shrinking** reduziert APK-Größe um 70%
+- **Icon Tree-Shaking** reduziert Font-Größe um 99%+
+- **Resource Shrinking** entfernt ungenutzte Assets
+
+## Navigation
+
+### Router-basierte Navigation
+- **go_router** für deklarative Navigation
+- **Typsichere Routes** mit `AppRouter`-Klasse
+- **Bedingte Initial-Route** basierend auf App-Status
+
+### Screen-Flow
 ```
 Welcome → Auth → Home ⟷ PDF Viewer
-    ↓       ↓      ↓         ↓
-   Skip   Login  Settings  External Apps
-                    ↓
-                 Legal Info
+              ↓
+          Settings / Legal
 ```
 
-### Route Management
-- **📱 Deep Linking**: Unterstützung für externe App-Links
-- **🔄 Route Guards**: Authentifizierung-basierte Navigation
-- **🎨 Transitions**: Flüssige Animationen zwischen Screens
-- **📊 State Preservation**: Erhält UI-Zustand bei Navigation
+## Konfiguration
+
+### Zentrale App-Konfiguration
+- **app_config.yaml** für plattformübergreifende Einstellungen
+- **Automatische Synchronisation** zwischen Android und iOS
+- **Dart-Script** für Konfiguration-Anwendung
+
+### Platform-spezifische Anpassungen
+- **Android**: Edge-to-Edge Display, Adaptive Icons
+- **iOS**: App-Name über xcconfig, Bundle-ID Synchronisation
+
+## Sicherheit
+
+### Datenschutz by Design
+- **Keine Analytics** oder Tracking
+- **Lokale Datenspeicherung** nur für App-Funktion
+- **Verschlüsselte Server-Kommunikation**
+
+### Code-Schutz
+- **ProGuard/R8-Optimierung** in Release-Builds
+- **Open Source** für Transparenz
+- **Minimale Berechtigungen**
 
 ---
 
-## 🔧 Services Architecture
-
-### Service Layer Design
-```dart
-// services/file_opener_service.dart
-class FileOpenerService {
-  static Future<void> openPdfExternally(File pdfFile) async {
-    // Plattform-spezifische PDF-Öffnung
-    await OpenFilex.open(pdfFile.path);
-  }
-  
-  static Future<void> sharePdf(File pdfFile) async {
-    // PDF-Sharing über System-Share-Sheet
-    await Share.shareXFiles([XFile(pdfFile.path)]);
-  }
-}
-```
-
-### Service Kategorien
-1. **📄 File Services**: PDF-Öffnung, Sharing, Cache-Management
-2. **📳 Haptic Services**: Vibrations-Feedback und haptische Interaktionen  
-3. **⭐ Review Services**: In-App-Review Timing und Management
-4. **🔐 Security Services**: Verschlüsselung und sichere Speicherung
-
----
-
-## 📱 Platform Integration
-
-### Android-spezifisch
-```kotlin
-// android/app/src/main/kotlin/MainActivity.kt
-class MainActivity: FlutterActivity() {
-    // Native Android-Integration für:
-    // - App Shortcuts
-    // - Adaptive Icons
-    // - Edge-to-Edge Display
-}
-```
-
-### iOS-spezifisch
-```swift
-// ios/Runner/AppDelegate.swift
-@UIApplicationMain
-class AppDelegate: FlutterAppDelegate {
-    // Native iOS-Integration für:
-    // - App Icons
-    // - Launch Screens
-    // - System-Integration
-}
-```
-
-### Centralized Configuration
-```yaml
-# app_config/app_config.yaml
-app_name: "LGKA+"
-package_name: "com.lgka"
-version_name: "2.0.1"
-version_code: "28"
-```
-
----
-
-## ⚡ Performance Optimierungen
-
-### Build-Zeit Optimierungen
-- **R8 Full Mode**: Dead-Code-Eliminierung aktiviert
-- **Resource Shrinking**: Entfernt ungenutzte Ressourcen automatisch
-- **Icon Tree-Shaking**: Reduziert Schriftarten um 99%+
-- **ProGuard**: Minifizierung und Obfuskation
-
-### Runtime Optimierungen
-```dart
-// Background PDF Processing
-await compute(processPdfInBackground, pdfBytes);
-
-// Intelligent Caching mit Wochentagsnamen
-final fileName = getWeekdayFileName(date); // "montag.pdf"
-
-// Connection Pooling für HTTP Requests
-final client = http.Client(); // Wiederverwendbare Verbindungen
-```
-
-### Memory Management
-- **💾 Lazy Loading**: PDFs werden nur bei Bedarf geladen
-- **🔄 Cache Limits**: Automatische Cache-Größenbegrenzung
-- **🗑️ Garbage Collection**: Explizite Ressourcen-Freigabe
-
----
-
-## 🔒 Security Architecture
-
-### Data Protection
-```dart
-// Sichere lokale Speicherung
-final prefs = await SharedPreferences.getInstance();
-await prefs.setString('credentials', encryptedData);
-
-// Keine Cloud-Synchronisation
-// Alle Daten bleiben lokal auf dem Gerät
-```
-
-### Network Security
-- **🛡️ Certificate Pinning**: Schutz vor Man-in-the-Middle-Attacken
-- **🔐 HTTPS Only**: Verschlüsselte Verbindungen obligatorisch
-- **📡 Request Validation**: Server-Response-Validierung
-
-### Privacy by Design
-- **🚫 Zero-Tracking**: Keine Analytics oder Telemetrie
-- **💾 Local-Only**: Daten verlassen niemals das Gerät
-- **🔐 Encryption**: Sensible Daten werden verschlüsselt gespeichert
-
----
-
-## 🧪 Testing Architecture
-
-### Test-Struktur
-```
-test/
-├── unit/                 # Unit Tests für Services & Providers
-├── widget/              # Widget Tests für UI-Komponenten
-├── integration/         # Integration Tests für User Flows
-└── golden/              # Visual Regression Tests
-```
-
-### Testing-Patterns
-```dart
-// Widget Testing mit Riverpod
-testWidgets('HomeScreen displays PDF list', (tester) async {
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        pdfRepositoryProvider.overrideWith(MockPdfRepository.new),
-      ],
-      child: MaterialApp(home: HomeScreen()),
-    ),
-  );
-});
-```
-
----
-
-## 📈 Monitoring & Debug
-
-### Debug-Features
-- **📊 Provider Inspector**: Riverpod DevTools Integration
-- **🔍 Network Inspector**: HTTP-Request-Logging
-- **📱 Performance Overlay**: Flutter Performance Monitoring
-- **🐛 Error Tracking**: Lokale Crash-Reports (keine externe Services)
-
-### Development Tools
-```dart
-// Debug-only Features
-if (kDebugMode) {
-  print('PDF Cache Status: ${cacheManager.status}');
-  showPerformanceOverlay: true;
-}
-```
-
----
-
-## 🚀 Deployment Architecture
-
-### Build Variants
-```bash
-# Development Builds
-flutter build apk --debug --target-platform=android-arm64
-
-# Production Builds  
-flutter build appbundle --release --obfuscate --split-debug-info=./debug-symbols/
-```
-
-### CI/CD Pipeline
-```yaml
-# GitHub Actions Workflow (Beispiel)
-- name: Build APK
-  run: flutter build apk --release --target-platform=android-arm64
-  
-- name: Sign APK
-  run: jarsigner -keystore key.keystore app-release.apk lgka
-```
-
-### Release Management
-- **📦 Automated Builds**: GitHub Actions für konsistente Builds
-- **🔐 Code Signing**: [Sichere Signatur mit Production Keystore][[memory:5343019884460989170]]
-- **📋 Release Notes**: [Strukturierte deutsche Release Notes][[memory:1374240081171209366]]
-
----
-
-## 🔧 Configuration Management
-
-### Centralized Config System
-```yaml
-# app_config/app_config.yaml - Single Source of Truth
-app_name: "LGKA+"
-package_name: "com.lgka"
-version_name: "2.0.1"
-version_code: "28"
-app_icon_path: "assets/images/app-icons/app-logo.png"
-```
-
-### Platform Sync
-```bash
-# Automatische Synchronisation zwischen Plattformen
-./scripts/update_app_config.sh
-# ↓
-# Updates: pubspec.yaml, AndroidManifest.xml, Info.plist, Icons
-```
-
----
-
-Diese Architektur ermöglicht eine skalierbare, wartbare und performante Flutter-App mit klarer Trennung der Verantwortlichkeiten und optimaler User Experience.
+**Architektur-Details:** lgka.vertretungsplan@gmail.com
